@@ -75,8 +75,8 @@ export interface TournamentRepository {
   addMatchIncident: (
     matchId: string,
     incident: Omit<Match["incidents"][0], "id">,
-  ) => Promise<void>;
-  deleteMatchIncident: (matchId: string, incidentId: string) => Promise<void>;
+  ) => Promise<Match>;
+  deleteMatchIncident: (matchId: string, incidentId: string) => Promise<Match>;
   getPlacesByTournamentId: (tournamentId: string) => Promise<Place[]>;
   getRefereesByTournamentId: (tournamentId: string) => Promise<Referee[]>;
   getAllReferees: () => Promise<Referee[]>;

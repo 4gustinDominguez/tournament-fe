@@ -450,7 +450,7 @@ export function createApiTournamentRepository(): TournamentRepository {
     async function addMatchIncident(
         matchId: string,
         incident: Omit<Match["incidents"][0], "id">
-    ) {
+    ): Promise<Match> {
         const response = await fetch(`${baseUrl}/matches/${matchId}/incidents`, {
             method: "POST",
             headers: getHeaders(),
@@ -460,9 +460,12 @@ export function createApiTournamentRepository(): TournamentRepository {
         if (!response.ok) {
             throw new Error(`Failed to add incident to match with id ${matchId}`);
         }
+
+        const updatedMatch = await response.json();
+        return { ...updatedMatch, date: new Date(updatedMatch.date) };
     }
 
-    async function deleteMatchIncident(matchId: string, incidentId: string) {
+    async function deleteMatchIncident(matchId: string, incidentId: string): Promise<Match> {
         const response = await fetch(`${baseUrl}/matches/${matchId}/incidents/${incidentId}`, {
             method: "DELETE",
             headers: getHeaders(),
@@ -471,6 +474,9 @@ export function createApiTournamentRepository(): TournamentRepository {
         if (!response.ok) {
             throw new Error(`Failed to delete incident from match with id ${matchId}`);
         }
+
+        const updatedMatch = await response.json();
+        return { ...updatedMatch, date: new Date(updatedMatch.date) };
     }
 
 

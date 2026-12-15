@@ -327,24 +327,24 @@ export default function MatchControlPage() {
     });
   };
 
+  const applyUpdatedMatch = (updated: Match) => {
+    setMatch(updated);
+    setScoreA(updated.result?.scoreA ?? 0);
+    setScoreB(updated.result?.scoreB ?? 0);
+  };
+
   const handleAddIncident = async (
     incident: Omit<Match["incidents"][0], "id">,
   ) => {
     if (!match) return;
-    await addMatchIncident(match.id, incident);
-    const updated = await getMatchById(match.id);
-    if (updated) {
-      setMatch(updated);
-    }
+    const updated = await addMatchIncident(match.id, incident);
+    applyUpdatedMatch(updated);
   };
 
   const handleRemoveIncident = async (incidentId: string) => {
     if (!match) return;
-    await deleteMatchIncident(match.id, incidentId);
-    const updated = await getMatchById(match.id);
-    if (updated) {
-      setMatch(updated);
-    }
+    const updated = await deleteMatchIncident(match.id, incidentId);
+    applyUpdatedMatch(updated);
   };
 
   if (!isAuthenticated || user?.role !== UserRole.REFEREE) {
@@ -393,16 +393,16 @@ export default function MatchControlPage() {
       <button
         type="button"
         onClick={() => router.push("/manage/referee")}
-        className="text-sm text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1"
+        className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 -ml-2 text-sm text-muted-foreground hover:text-foreground mb-4"
       >
         ← Volver
       </button>
 
       {/* Header */}
-      <div className="bg-white p-6 rounded-2xl shadow-card border border-border">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-card border border-border">
         <div className="flex justify-between items-start gap-4">
           <div className="flex-1 min-w-0">
-            <h1 className="font-display text-xl font-bold text-foreground truncate">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground truncate">
               {teamA?.name || "Equipo A"} vs {teamB?.name || "Equipo B"}
             </h1>
             {matchDate && (
@@ -422,7 +422,7 @@ export default function MatchControlPage() {
                   ? "bg-brand-100 text-brand-700"
                   : status === "live"
                     ? "bg-amber-100 text-amber-700"
-                    : "bg-sky-100 text-sky-700"
+                    : "bg-neutral-100 text-neutral-700"
               }`}
             >
               {status === "completed"
@@ -444,20 +444,22 @@ export default function MatchControlPage() {
           <div className="flex items-center gap-3">
             <input
               type="number"
+              inputMode="numeric"
               min="0"
               value={scoreA}
               onChange={(e) => setScoreA(parseInt(e.target.value) || 0)}
-              className="w-16 p-2 border border-input rounded-lg text-center font-display text-lg font-bold focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 outline-none"
+              className="h-14 w-20 p-2 border border-input rounded-xl text-center font-display text-2xl font-black focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 outline-none"
             />
             <span className="font-display text-xl font-bold text-muted-foreground">
               -
             </span>
             <input
               type="number"
+              inputMode="numeric"
               min="0"
               value={scoreB}
               onChange={(e) => setScoreB(parseInt(e.target.value) || 0)}
-              className="w-16 p-2 border border-input rounded-lg text-center font-display text-lg font-bold focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 outline-none"
+              className="h-14 w-20 p-2 border border-input rounded-xl text-center font-display text-2xl font-black focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 outline-none"
             />
           </div>
           <div className="flex-1 min-w-0 text-left">
@@ -470,7 +472,7 @@ export default function MatchControlPage() {
 
       {/* Timer */}
       <div
-        className={`bg-white p-6 rounded-2xl shadow-card border ${isTimeUp ? "border-amber-400" : "border-border"}`}
+        className={`bg-white p-4 sm:p-6 rounded-2xl shadow-card border ${isTimeUp ? "border-amber-400" : "border-border"}`}
       >
         <div className="flex items-center gap-3 mb-3">
           <Clock
@@ -489,7 +491,7 @@ export default function MatchControlPage() {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div
-            className={`font-display text-4xl font-black tabular-nums ${isTimeUp ? "text-amber-600" : "text-foreground"}`}
+            className={`font-display text-5xl font-black tabular-nums ${isTimeUp ? "text-amber-600" : "text-foreground"}`}
           >
             {formatTime(effectiveElapsedSeconds)}
           </div>
@@ -498,7 +500,7 @@ export default function MatchControlPage() {
               <button
                 type="button"
                 onClick={handleStartMatch}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition-all shadow-glow active:scale-95"
+                className="flex min-h-12 items-center gap-2 px-4 py-3 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition-all shadow-glow active:scale-95"
               >
                 <Play className="h-4 w-4" /> Iniciar Partido
               </button>
@@ -507,7 +509,7 @@ export default function MatchControlPage() {
                 <button
                   type="button"
                   onClick={isRunning ? handlePauseMatch : handleResumeMatch}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-bold transition-all ${
+                  className={`flex min-h-12 items-center gap-1.5 px-4 py-3 rounded-lg text-sm font-bold transition-all ${
                     isRunning
                       ? "bg-amber-100 text-amber-700 hover:bg-amber-200"
                       : "bg-brand-600 hover:bg-brand-700 text-white"
@@ -526,7 +528,7 @@ export default function MatchControlPage() {
                 <button
                   type="button"
                   onClick={handleResetTimer}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-muted-foreground text-sm font-bold transition-colors"
+                  className="flex min-h-12 items-center gap-1.5 px-4 py-3 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-muted-foreground text-sm font-bold transition-colors"
                 >
                   <RotateCcw className="h-3.5 w-3.5" /> Reset
                 </button>
@@ -537,7 +539,7 @@ export default function MatchControlPage() {
       </div>
 
       {/* Presence */}
-      <div className="bg-white p-6 rounded-2xl shadow-card border border-border">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-card border border-border">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
             <UserCheck className="h-4 w-4 text-muted-foreground" />
@@ -549,7 +551,7 @@ export default function MatchControlPage() {
             type="button"
             onClick={handleSavePresence}
             disabled={savingPresence}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-all disabled:opacity-50"
+            className="flex min-h-11 items-center gap-1.5 px-4 py-3 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition-all disabled:opacity-50"
           >
             <Save className="h-3 w-3" />
             {savingPresence ? "Guardando..." : "Guardar"}
@@ -566,15 +568,15 @@ export default function MatchControlPage() {
                 {(team!.player || []).map((player) => (
                   <label
                     key={player.id}
-                    className="flex items-center gap-2 p-2 rounded-lg hover:bg-neutral-50 cursor-pointer transition-colors"
+                    className="flex min-h-12 items-center gap-3 p-3 rounded-lg hover:bg-neutral-50 cursor-pointer transition-colors"
                   >
                     <input
                       type="checkbox"
                       checked={presentPlayerIds.has(player.id)}
                       onChange={() => togglePlayerPresent(player.id)}
-                      className="h-4 w-4 rounded border-input text-brand-600 focus:ring-brand-500/40"
+                      className="h-5 w-5 shrink-0 rounded border-input text-brand-600 focus:ring-brand-500/40"
                     />
-                    <span className="text-sm text-foreground">
+                    <span className="text-base sm:text-sm text-foreground">
                       {player.name}
                       {player.dorsal != null && (
                         <span className="text-muted-foreground ml-1">
@@ -594,7 +596,7 @@ export default function MatchControlPage() {
       </div>
 
       {/* Incidents */}
-      <div className="bg-white p-6 rounded-2xl shadow-card border border-border">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-card border border-border">
         <div className="flex items-center gap-2 mb-4">
           <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">
             Eventos / Incidentes
@@ -617,14 +619,14 @@ export default function MatchControlPage() {
       </div>
 
       {/* Notes */}
-      <div className="bg-white p-6 rounded-2xl shadow-card border border-border">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-card border border-border">
         <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3">
           Acta del Partido / Notas
         </h2>
         <textarea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="w-full p-3 border border-input rounded-lg shadow-sm focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 outline-none text-sm"
+          className="w-full p-3 border border-input rounded-lg shadow-sm focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 outline-none text-base sm:text-sm"
           rows={3}
           placeholder="Observaciones, expulsiones, campo en mal estado..."
         />
@@ -636,7 +638,7 @@ export default function MatchControlPage() {
           type="button"
           onClick={handleSaveResult}
           disabled={saving}
-          className="flex-1 py-2 px-4 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors disabled:opacity-50"
+          className="flex-1 min-h-12 py-3 px-4 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors disabled:opacity-50"
         >
           {saving ? "Guardando..." : "Guardar Resultado"}
         </button>
@@ -645,7 +647,7 @@ export default function MatchControlPage() {
             type="button"
             onClick={handleFinishMatch}
             disabled={saving}
-            className="flex-1 py-2 px-4 rounded-lg bg-neutral-800 hover:bg-neutral-900 text-white font-bold transition-colors disabled:opacity-50"
+            className="flex-1 min-h-12 py-3 px-4 rounded-lg bg-neutral-800 hover:bg-neutral-900 text-white font-bold transition-colors disabled:opacity-50"
           >
             {saving ? "Finalizando..." : "Finalizar Partido"}
           </button>

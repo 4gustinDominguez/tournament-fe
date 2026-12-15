@@ -75,8 +75,8 @@ export interface ContextState {
   addMatchIncident: (
     matchId: string,
     incident: Omit<Match["incidents"][0], "id">,
-  ) => Promise<void>;
-  deleteMatchIncident: (matchId: string, incidentId: string) => Promise<void>;
+  ) => Promise<Match>;
+  deleteMatchIncident: (matchId: string, incidentId: string) => Promise<Match>;
   deleteMatch: ({
     matchId,
     tournamentId,
@@ -443,12 +443,9 @@ export const TournamentContextProvider = ({
         addMatchIncident: async (
           matchId: string,
           incident: Omit<Match["incidents"][0], "id">,
-        ) => {
-          await repository.addMatchIncident(matchId, incident);
-        },
-        deleteMatchIncident: async (matchId: string, incidentId: string) => {
-          await repository.deleteMatchIncident(matchId, incidentId);
-        },
+        ) => repository.addMatchIncident(matchId, incident),
+        deleteMatchIncident: async (matchId: string, incidentId: string) =>
+          repository.deleteMatchIncident(matchId, incidentId),
         updateMatch: async (match: Match) => {
           await repository.updateMatch(match);
           const { tournamentId } = match;

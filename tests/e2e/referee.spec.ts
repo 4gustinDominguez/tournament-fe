@@ -240,8 +240,9 @@ test("referee registers, controls an assigned match, and is denied an unassigned
   );
   await page.getByRole("button", { name: /agregar evento/i }).click();
   expect((await addGoalResponse).status()).toBe(200);
+  await expect(scoreInputs.nth(0)).toHaveValue("2");
   await expect(
-    page.getByRole("row").filter({ hasText: `E2E Player A ${suffix}` }),
+    page.getByRole("row").filter({ hasText: `A${suffix}` }),
   ).toBeVisible();
 
   await page.getByRole("button", { name: /finalizar partido/i }).click();
@@ -251,11 +252,13 @@ test("referee registers, controls an assigned match, and is denied an unassigned
     await request.get(`${API_BASE_URL}/matches/${match.id}`)
   ).json()) as MatchRecord;
   expect(completedMatch.status).toBe("completed");
-  expect(completedMatch.result).toEqual({ scoreA: 1, scoreB: 0 });
+  expect(completedMatch.result).toEqual({ scoreA: 2, scoreB: 0 });
   expect(completedMatch.incidents).toHaveLength(1);
 
   const playerAAfterMatch = await (
-    await request.get(`${API_BASE_URL}/players/${playerA.id}`)
+    await request.get(`${API_BASE_URL}/players/${playerA.id}`, {
+      headers: { Authorization: `Bearer ${admin.token}` },
+    })
   ).json();
   expect(playerAAfterMatch.statistics.goals).toBe(1);
 
@@ -272,7 +275,9 @@ test("referee registers, controls an assigned match, and is denied an unassigned
   expect((await addCardResponse).status()).toBe(200);
 
   const playerBAfterCard = await (
-    await request.get(`${API_BASE_URL}/players/${playerB.id}`)
+    await request.get(`${API_BASE_URL}/players/${playerB.id}`, {
+      headers: { Authorization: `Bearer ${admin.token}` },
+    })
   ).json();
   expect(playerBAfterCard.statistics.yellowCards).toBe(1);
 
@@ -283,12 +288,14 @@ test("referee registers, controls an assigned match, and is denied an unassigned
   );
   await page
     .getByRole("row")
-    .filter({ hasText: `E2E Player B ${suffix}` })
+    .filter({ hasText: `B${suffix}` })
     .getByRole("button")
     .click();
   expect((await deleteIncidentResponse).status()).toBe(200);
   const playerBAfterCorrection = await (
-    await request.get(`${API_BASE_URL}/players/${playerB.id}`)
+    await request.get(`${API_BASE_URL}/players/${playerB.id}`, {
+      headers: { Authorization: `Bearer ${admin.token}` },
+    })
   ).json();
   expect(playerBAfterCorrection.statistics.yellowCards).toBe(0);
 
