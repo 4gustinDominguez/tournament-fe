@@ -38,7 +38,9 @@
       "scheduled": "Programado",
       "live": "En vivo",
       "completed": "Completado"
-    }
+    },
+    "denyAccess": "No tienes permiso para acceder a esta página.",
+    "saving": "Guardando..."
   },
   "Landing": {
     "badge": "Nueva versión 2.0 ya disponible",
@@ -122,6 +124,33 @@
     "calendarTitle": "Fixture y Partidos",
     "teamsEyebrow": "Participantes",
     "teamsTitle": "Equipos en el Torneo"
+  },
+  "PublicTeam": {
+    "notFoundTitle": "Equipo no encontrado",
+    "notFoundText": "El equipo no pertenece a este torneo o ya no está disponible.",
+    "backToTournament": "Volver al torneo",
+    "teamProfile": "Perfil público del equipo",
+    "rosterEyebrow": "Plantilla",
+    "rosterTitle": "Jugadores",
+    "playerCount": "{count, plural, one {# jugador} other {# jugadores}}",
+    "emptyRoster": "Este equipo aún no tiene jugadores en su plantilla.",
+    "privacyNote": "Solo se muestra información deportiva pública. No se incluyen datos de cuenta, contacto ni estadísticas privadas."
+  },
+  "PublicMatch": {
+    "notFoundTitle": "Partido no encontrado",
+    "notFoundText": "El partido no pertenece a este torneo o ya no está disponible.",
+    "backToTournament": "Volver al torneo",
+    "venueTbd": "Sede por definir",
+    "versus": "VS",
+    "eventsEyebrow": "Seguimiento del partido",
+    "eventsTitle": "Eventos registrados",
+    "noEventsScheduled": "El partido aún no tiene eventos registrados.",
+    "noEventsRecorded": "Todavía no se han registrado eventos en este partido.",
+    "unknownPlayer": "Jugador",
+    "goal": "Gol",
+    "yellowCard": "Tarjeta amarilla",
+    "redCard": "Tarjeta roja",
+    "substitution": "Cambio"
   },
   "MyTournaments": {
     "subtitle": "Gestiona y organiza tus competencias deportivas.",
@@ -212,7 +241,8 @@
     "deleteMatchLocked": "Un partido en juego o ya jugado no se puede eliminar",
     "deleteSuccess": "Partido eliminado correctamente",
     "deleteRoundSuccess": "Jornada eliminada correctamente",
-    "generateSuccess": "Fixture generado correctamente"
+    "generateSuccess": "Fixture generado correctamente",
+    "viewMatchDetails": "Ver detalles"
   },
   "Standings": {
     "title": "Tabla de Posiciones",
@@ -501,7 +531,8 @@
     "statGoals": "Goles",
     "statAssists": "Asistencias",
     "statUpcoming": "Próximos",
-    "statCards": "Tarjetas"
+    "statCards": "Tarjetas",
+    "unknownTeam": "Equipo desconocido"
   },
   "PlayerPage": {
     "loading": "Cargando perfil del jugador...",
@@ -796,5 +827,165 @@
     "saved": "Cambios guardados",
     "back": "Volver",
     "errorSaving": "Error al guardar"
+  },
+  "Docs": {
+    "nav": {
+      "title": "Documentación",
+      "index": "Inicio",
+      "tournaments": "Torneos",
+      "teams": "Equipos",
+      "matches": "Partidos",
+      "players": "Jugadores"
+    },
+    "index": {
+      "title": "Guía de uso",
+      "subtitle": "Aprende a organizar torneos, gestionar equipos y seguir los partidos desde un solo lugar.",
+      "tournaments": {
+        "title": "Torneos",
+        "description": "Crea un torneo, configura su calendario y gestiona toda la competición.",
+        "link": "Ver guía de torneos"
+      },
+      "teams": {
+        "title": "Equipos",
+        "description": "Inscribe equipos, completa sus plantillas y mantén sus datos al día.",
+        "link": "Ver guía de equipos"
+      },
+      "matches": {
+        "title": "Partidos",
+        "description": "Programa encuentros, registra resultados e incidencias y consulta su seguimiento.",
+        "link": "Ver guía de partidos"
+      },
+      "players": {
+        "title": "Jugadores",
+        "description": "Gestiona perfiles, equipos, partidos y estadísticas de los jugadores.",
+        "link": "Ver guía de jugadores"
+      }
+    },
+    "tournaments": {
+      "title": "Torneos",
+      "subtitle": "Organiza la competición de principio a fin.",
+      "create": {
+        "title": "Crear un torneo",
+        "description": "Elige el modo de configuración y completa los datos básicos.",
+        "step1": {
+          "title": "Indica los datos básicos",
+          "text": "Añade el nombre, la ubicación y las fechas de inicio y fin."
+        },
+        "step2": {
+          "title": "Inscribe los equipos",
+          "text": "Crea los equipos participantes o genera un torneo de ejemplo."
+        },
+        "step3": {
+          "title": "Genera el calendario",
+          "text": "Crea automáticamente las jornadas y los enfrentamientos."
+        }
+      },
+      "manage": {
+        "title": "Gestionar el torneo",
+        "description": "Desde el panel del torneo puedes trabajar con cada parte de la competición.",
+        "tabs": {
+          "matches": "Partidos: consulta y edita el calendario, los resultados y las incidencias.",
+          "standings": "Tabla: revisa la clasificación actualizada.",
+          "teams": "Equipos: gestiona las plantillas y los datos de los equipos.",
+          "info": "Información: consulta y edita la configuración general."
+        }
+      },
+      "rounds": {
+        "title": "Jornadas y calendario",
+        "description": "Agrupa los partidos por jornada y ajusta los enfrentamientos.",
+        "tip": "Puedes generar el fixture automáticamente o añadir y editar los partidos manualmente."
+      },
+      "settings": {
+        "title": "Ajustes del torneo",
+        "description": "Edita los datos generales del torneo y la duración de los partidos."
+      }
+    },
+    "teams": {
+      "title": "Equipos",
+      "subtitle": "Configura los equipos participantes y sus plantillas.",
+      "register": {
+        "title": "Crear e inscribir equipos",
+        "description": "Cada equipo pertenece a un torneo y reúne a sus jugadores.",
+        "step1": {
+          "title": "Añade el equipo",
+          "text": "Indica el nombre y, si quieres, el escudo y los colores de la equipación."
+        },
+        "step2": {
+          "title": "Suma jugadores",
+          "text": "Crea los jugadores o asígnalos al equipo desde su plantilla."
+        },
+        "step3": {
+          "title": "Activa el registro público",
+          "text": "Comparte el enlace para que los jugadores puedan reclamar su perfil."
+        }
+      },
+      "manage": {
+        "title": "Gestionar equipos",
+        "description": "Desde la vista de equipos del torneo puedes mantener al día cada plantilla.",
+        "players": "Plantilla: añade, edita o elimina jugadores y asigna sus posiciones.",
+        "edit": "Detalles: actualiza entrenador, sede, equipación y formación."
+      },
+      "players": {
+        "title": "Jugadores",
+        "description": "Cada jugador conserva su dorsal, posición y estadísticas.",
+        "tip": "La página pública de un equipo solo muestra información deportiva pública, sin datos de cuenta ni estadísticas privadas."
+      }
+    },
+    "matches": {
+      "title": "Partidos",
+      "subtitle": "Programa encuentros y registra lo que ocurre en el campo.",
+      "score": {
+        "title": "Resultados e incidencias",
+        "description": "Los partidos pueden estar programados, en juego o finalizados.",
+        "step1": {
+          "title": "Programa el partido",
+          "text": "Elige los equipos, la fecha, la sede y el árbitro."
+        },
+        "step2": {
+          "title": "Actualiza el marcador",
+          "text": "Mientras se juega, guarda el resultado sin detener el cronómetro."
+        },
+        "step3": {
+          "title": "Registra las incidencias",
+          "text": "Añade goles, tarjetas y cambios con su minuto y jugador."
+        }
+      },
+      "view": {
+        "title": "Seguimiento del partido",
+        "description": "La ficha del partido reúne su estado, marcador y eventos registrados.",
+        "public": "La página pública muestra el marcador y los eventos deportivos, pero no las notas privadas del acta."
+      },
+      "incidents": {
+        "title": "Corrección de incidencias",
+        "description": "Si un partido finalizado necesita correcciones, añade o elimina la incidencia y las estadísticas se actualizarán.",
+        "tip": "Los partidos finalizados no se pueden reabrir; corrige la incidencia directamente."
+      }
+    },
+    "players": {
+      "title": "Jugadores",
+      "subtitle": "Sigue tu actividad deportiva y la de los jugadores de tus equipos.",
+      "dashboard": {
+        "title": "Panel del jugador",
+        "description": "Tu cuenta reúne tus equipos, próximos partidos y estadísticas.",
+        "stats": "Estadísticas: consulta partidos, goles, asistencias, tarjetas y minutos.",
+        "teams": "Equipos: revisa los equipos con los que estás vinculado.",
+        "matches": "Partidos: consulta los encuentros programados y los ya disputados."
+      },
+      "profile": {
+        "title": "Perfil",
+        "description": "Actualiza tu apodo, dorsal, posición, medidas y foto.",
+        "tip": "Desde el registro público de un equipo puedes reclamar tu perfil de jugador si aún no está vinculado."
+      },
+      "stats": {
+        "title": "Estadísticas",
+        "description": "Tus cifras se actualizan cuando finaliza un partido y se corrigen sus incidencias.",
+        "metrics": "Partidos jugados, goles, asistencias, tarjetas y minutos acumulados."
+      },
+      "matches": {
+        "title": "Tus partidos",
+        "description": "Consulta tus próximos encuentros y los resultados de los partidos disputados.",
+        "detail": "Cada partido muestra el resultado, la sede, el árbitro, las incidencias y las notas del árbitro."
+      }
+    }
   }
 }

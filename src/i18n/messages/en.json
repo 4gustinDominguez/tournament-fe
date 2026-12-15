@@ -38,7 +38,9 @@
       "scheduled": "Scheduled",
       "live": "Live",
       "completed": "Completed"
-    }
+    },
+    "denyAccess": "You do not have permission to access this page.",
+    "saving": "Saving..."
   },
   "Landing": {
     "badge": "New version 2.0 now available",
@@ -122,6 +124,33 @@
     "calendarTitle": "Fixtures & Matches",
     "teamsEyebrow": "Participants",
     "teamsTitle": "Teams in the Tournament"
+  },
+  "PublicTeam": {
+    "notFoundTitle": "Team not found",
+    "notFoundText": "This team does not belong to this tournament or is no longer available.",
+    "backToTournament": "Back to tournament",
+    "teamProfile": "Public team profile",
+    "rosterEyebrow": "Squad",
+    "rosterTitle": "Players",
+    "playerCount": "{count, plural, one {# player} other {# players}}",
+    "emptyRoster": "This team has no players in its squad yet.",
+    "privacyNote": "Only public sports information is shown. Account, contact and private statistics are hidden."
+  },
+  "PublicMatch": {
+    "notFoundTitle": "Match not found",
+    "notFoundText": "This match does not belong to this tournament or is no longer available.",
+    "backToTournament": "Back to tournament",
+    "venueTbd": "Venue to be defined",
+    "versus": "VS",
+    "eventsEyebrow": "Match tracking",
+    "eventsTitle": "Recorded events",
+    "noEventsScheduled": "No events have been recorded for this match yet.",
+    "noEventsRecorded": "No events have been recorded in this match yet.",
+    "unknownPlayer": "Player",
+    "goal": "Goal",
+    "yellowCard": "Yellow card",
+    "redCard": "Red card",
+    "substitution": "Substitution"
   },
   "MyTournaments": {
     "subtitle": "Manage and organize your sports competitions.",
@@ -212,7 +241,8 @@
     "deleteMatchLocked": "A match that is live or already played cannot be deleted",
     "deleteSuccess": "Match removed successfully",
     "deleteRoundSuccess": "Round removed successfully",
-    "generateSuccess": "Fixtures generated successfully"
+    "generateSuccess": "Fixtures generated successfully",
+    "viewMatchDetails": "Match details"
   },
   "Standings": {
     "title": "Standings Table",
@@ -501,7 +531,8 @@
     "statGoals": "Goals",
     "statAssists": "Assists",
     "statUpcoming": "Upcoming",
-    "statCards": "Cards"
+    "statCards": "Cards",
+    "unknownTeam": "Unknown team"
   },
   "PlayerPage": {
     "loading": "Loading player profile...",
@@ -796,5 +827,165 @@
     "saved": "Changes saved",
     "back": "Back",
     "errorSaving": "Error saving"
+  },
+  "Docs": {
+    "nav": {
+      "title": "Documentation",
+      "index": "Home",
+      "tournaments": "Tournaments",
+      "teams": "Teams",
+      "matches": "Matches",
+      "players": "Players"
+    },
+    "index": {
+      "title": "User guide",
+      "subtitle": "Learn how to organize tournaments, manage teams and follow matches in one place.",
+      "tournaments": {
+        "title": "Tournaments",
+        "description": "Create a tournament, configure its schedule and manage the entire competition.",
+        "link": "View tournaments guide"
+      },
+      "teams": {
+        "title": "Teams",
+        "description": "Register teams, complete their squads and keep their details up to date.",
+        "link": "View teams guide"
+      },
+      "matches": {
+        "title": "Matches",
+        "description": "Schedule fixtures, record results and incidents and follow their progress.",
+        "link": "View matches guide"
+      },
+      "players": {
+        "title": "Players",
+        "description": "Manage player profiles, teams, matches and statistics.",
+        "link": "View players guide"
+      }
+    },
+    "tournaments": {
+      "title": "Tournaments",
+      "subtitle": "Organize the competition from start to finish.",
+      "create": {
+        "title": "Create a tournament",
+        "description": "Choose a setup mode and fill in the basic details.",
+        "step1": {
+          "title": "Enter the basic details",
+          "text": "Add the name, location and start and end dates."
+        },
+        "step2": {
+          "title": "Register teams",
+          "text": "Create the participating teams or generate a sample tournament."
+        },
+        "step3": {
+          "title": "Generate the schedule",
+          "text": "Automatically create the matchdays and fixtures."
+        }
+      },
+      "manage": {
+        "title": "Manage the tournament",
+        "description": "From the tournament dashboard you can work on every part of the competition.",
+        "tabs": {
+          "matches": "Matches: view and edit the schedule, results and incidents.",
+          "standings": "Standings: check the up-to-date league table.",
+          "teams": "Teams: manage squads and team details.",
+          "info": "Info: view and edit the general settings."
+        }
+      },
+      "rounds": {
+        "title": "Matchdays and schedule",
+        "description": "Group matches by matchday and adjust the fixtures.",
+        "tip": "You can generate the fixture automatically or add and edit matches manually."
+      },
+      "settings": {
+        "title": "Tournament settings",
+        "description": "Edit the tournament general details and match duration."
+      }
+    },
+    "teams": {
+      "title": "Teams",
+      "subtitle": "Set up participating teams and their squads.",
+      "register": {
+        "title": "Create and register teams",
+        "description": "Each team belongs to a tournament and brings its players together.",
+        "step1": {
+          "title": "Add the team",
+          "text": "Enter the name and, optionally, the crest and kit colors."
+        },
+        "step2": {
+          "title": "Add players",
+          "text": "Create players or assign them to the team from its squad."
+        },
+        "step3": {
+          "title": "Enable public registration",
+          "text": "Share the link so players can claim their profile."
+        }
+      },
+      "manage": {
+        "title": "Manage teams",
+        "description": "From the tournament teams view you can keep every squad up to date.",
+        "players": "Squad: add, edit or remove players and assign their positions.",
+        "edit": "Details: update coach, venue, kit and formation."
+      },
+      "players": {
+        "title": "Players",
+        "description": "Each player keeps their jersey number, position and statistics.",
+        "tip": "A team public page only shows public sports information, without account details or private statistics."
+      }
+    },
+    "matches": {
+      "title": "Matches",
+      "subtitle": "Schedule fixtures and record what happens on the pitch.",
+      "score": {
+        "title": "Results and incidents",
+        "description": "Matches can be scheduled, live or completed.",
+        "step1": {
+          "title": "Schedule the match",
+          "text": "Choose the teams, date, venue and referee."
+        },
+        "step2": {
+          "title": "Update the score",
+          "text": "While the match is live, save the score without stopping the timer."
+        },
+        "step3": {
+          "title": "Record incidents",
+          "text": "Add goals, cards and substitutions with their minute and player."
+        }
+      },
+      "view": {
+        "title": "Match tracking",
+        "description": "The match page brings together its status, score and recorded events.",
+        "public": "The public page shows the score and sporting events, but not the private match report notes."
+      },
+      "incidents": {
+        "title": "Correcting incidents",
+        "description": "If a completed match needs corrections, add or remove the incident and the statistics will be updated.",
+        "tip": "Completed matches cannot be reopened; correct the incident directly."
+      }
+    },
+    "players": {
+      "title": "Players",
+      "subtitle": "Follow your sporting activity and that of the players on your teams.",
+      "dashboard": {
+        "title": "Player dashboard",
+        "description": "Your account brings together your teams, upcoming matches and statistics.",
+        "stats": "Statistics: check matches, goals, assists, cards and minutes.",
+        "teams": "Teams: review the teams you are linked to.",
+        "matches": "Matches: check scheduled and completed fixtures."
+      },
+      "profile": {
+        "title": "Profile",
+        "description": "Update your nickname, jersey number, position, measurements and photo.",
+        "tip": "From a team public registration page you can claim your player profile if it is not linked yet."
+      },
+      "stats": {
+        "title": "Statistics",
+        "description": "Your numbers are updated when a match finishes and its incidents are corrected.",
+        "metrics": "Matches played, goals, assists, cards and accumulated minutes."
+      },
+      "matches": {
+        "title": "Your matches",
+        "description": "Check your upcoming fixtures and the results of played matches.",
+        "detail": "Each match shows the result, venue, referee, incidents and referee notes."
+      }
+    }
   }
 }
