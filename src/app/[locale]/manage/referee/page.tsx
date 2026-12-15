@@ -109,12 +109,12 @@ export default function RefereePage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="display-title text-3xl md:text-4xl text-foreground">
+      <h1 className="display-title text-2xl sm:text-3xl md:text-4xl text-foreground">
         {t("title")}
       </h1>
 
       {referee && (
-        <div className="bg-white p-6 rounded-xl border border-border shadow-card">
+        <div className="bg-white p-4 sm:p-6 rounded-xl border border-border shadow-card">
           <div className="flex items-center gap-4">
             {(previewUrl || referee.photoUrl) ? (
               <div className="h-16 w-16 rounded-xl overflow-hidden flex-shrink-0">
@@ -146,7 +146,7 @@ export default function RefereePage() {
             <p className="text-xs font-semibold text-muted-foreground uppercase mb-2">
               {t("photo")}
             </p>
-            <div className="flex items-end gap-4">
+            <div className="flex flex-wrap items-end gap-4">
               <PhotoUpload
                 value={previewUrl || referee.photoUrl || undefined}
                 onChange={(value) => {
@@ -164,6 +164,7 @@ export default function RefereePage() {
               {pendingPhotoFile && (
                 <Button
                   size="sm"
+                  className="min-h-11"
                   onClick={async () => {
                     setSavingPhoto(true);
                     try {
@@ -265,7 +266,7 @@ function MatchCard({
                 ? "bg-brand-100 text-brand-700"
                 : match.status === "live"
                   ? "bg-amber-100 text-amber-700"
-                  : "bg-sky-100 text-sky-700"
+                  : "bg-neutral-100 text-neutral-700"
             }`}
           >
             {match.status === "completed"
@@ -293,7 +294,7 @@ function MatchCard({
         <button
           type="button"
           onClick={onControl}
-          className={`px-4 py-2 rounded-lg text-sm font-bold transition-all shadow-sm ${
+          className={`min-h-11 px-5 py-2 rounded-lg text-sm font-bold transition-all shadow-sm ${
             match.status === "scheduled"
               ? "bg-brand-600 hover:bg-brand-700 text-white"
               : "bg-white border border-brand-600 text-brand-700 hover:bg-brand-50"

@@ -1,12 +1,42 @@
 import React from 'react';
+import type { Metadata, Viewport } from 'next';
 import { Barlow_Condensed, Archivo } from 'next/font/google';
 import { AuthProvider } from '@/sections/tournaments/auth-context';
 import { TournamentProvider } from '@/sections/tournaments/tournament-provider';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { Toaster } from '@/components/ui/toaster';
+import PwaOfflineBanner from '@/components/PwaOfflineBanner';
+import PwaRegister from '@/components/PwaRegister';
 
 import '@/styles/globals.css';
+
+export const metadata: Metadata = {
+  applicationName: 'GTM Árbitros',
+  manifest: '/manifest.webmanifest',
+  icons: {
+    icon: [
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: '/icons/apple-touch-icon.png',
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'GTM Árbitros',
+  },
+  formatDetection: {
+    telephone: false,
+  },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#11603A',
+};
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -50,6 +80,8 @@ export default async function RootLayout(
             </TournamentProvider>
           </AuthProvider>
           <Toaster />
+          <PwaRegister />
+          <PwaOfflineBanner />
         </NextIntlClientProvider>
       </body>
     </html>

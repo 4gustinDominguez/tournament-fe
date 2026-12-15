@@ -987,5 +987,16 @@
         "detail": "Cada partido muestra el resultado, la sede, el árbitro, las incidencias y las notas del árbitro."
       }
     }
+  },
+  "Pwa": {
+    "install": "Instalar app",
+    "iosInstructions": "En iPhone o iPad, toca Compartir y elige «Añadir a pantalla de inicio».",
+    "close": "Cerrar",
+    "offlineBanner": "Sin conexión. No se guardarán cambios hasta que vuelvas a estar en línea.",
+    "offlineEyebrow": "Modo sin conexión",
+    "offlineTitle": "No hay conexión",
+    "offlineDescription": "No podemos conectar con el servidor. Tus cambios no se guardarán hasta que vuelvas a tener conexión.",
+    "retry": "Reintentar",
+    "offlineHint": "Cuando recuperes la conexión, vuelve a abrir el panel del árbitro para continuar con el partido."
   }
 }

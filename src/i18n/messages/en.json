@@ -987,5 +987,16 @@
         "detail": "Each match shows the result, venue, referee, incidents and referee notes."
       }
     }
+  },
+  "Pwa": {
+    "install": "Install app",
+    "iosInstructions": "On iPhone or iPad, tap Share and choose “Add to Home Screen”.",
+    "close": "Close",
+    "offlineBanner": "You are offline. Changes will not be saved until you are back online.",
+    "offlineEyebrow": "Offline mode",
+    "offlineTitle": "No connection",
+    "offlineDescription": "We cannot reach the server. Your changes will not be saved until you are connected again.",
+    "retry": "Try again",
+    "offlineHint": "Once you are back online, reopen the referee panel to continue with the match."
   }
 }

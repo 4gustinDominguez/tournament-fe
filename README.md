@@ -100,6 +100,7 @@ The pre-commit hook runs `lint + typecheck + unit tests` only — e2e runs on de
 - Public pages: browse tournaments, view standings and register a team.
 - Full i18n in Spanish and English, including user documentation under `/docs`.
 - Unified notification system instead of `alert()` (`src/lib/notify.ts`).
+- Referee PWA: installable manifest, service worker with offline fallback, install prompt and mobile-first match control.
 
 ## Documentation
 

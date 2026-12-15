@@ -91,7 +91,7 @@ const IncidentEditor: React.FC<IncidentEditorProps> = ({ teamA, teamB, incidents
         }
     };
 
-    const fieldClass = "w-full border border-input bg-white rounded-lg px-3 py-2 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring transition-colors";
+    const fieldClass = "min-h-11 w-full border border-input bg-white rounded-lg px-3 py-2 text-base sm:text-sm text-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring transition-colors";
     const labelClass = "text-[10px] font-black uppercase tracking-wider text-muted-foreground";
 
     return (
@@ -106,6 +106,7 @@ const IncidentEditor: React.FC<IncidentEditorProps> = ({ teamA, teamB, incidents
                         <label className={labelClass}>{t('minute')}</label>
                         <input
                             type="number"
+                            inputMode="numeric"
                             min="1"
                             max="120"
                             value={newIncident.minute}
@@ -158,7 +159,7 @@ const IncidentEditor: React.FC<IncidentEditorProps> = ({ teamA, teamB, incidents
                 <button
                     type="button"
                     onClick={handleAdd}
-                    className="mt-4 w-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-black py-2 rounded-lg transition-all shadow-glow active:scale-95 inline-flex items-center justify-center gap-1.5"
+                    className="mt-4 w-full min-h-12 bg-brand-600 hover:bg-brand-700 text-white text-sm font-black py-3 rounded-lg transition-all shadow-glow active:scale-95 inline-flex items-center justify-center gap-2"
                 >
                     <Plus className="h-3.5 w-3.5" />
                     {t('add')}
@@ -166,8 +167,8 @@ const IncidentEditor: React.FC<IncidentEditorProps> = ({ teamA, teamB, incidents
             </div>
 
             {incidents.length > 0 && (
-                <div className="border border-border rounded-xl overflow-hidden bg-white">
-                    <table className="w-full text-sm">
+                <div className="border border-border rounded-xl overflow-x-auto bg-white">
+                    <table className="w-full min-w-[520px] text-sm">
                         <thead className="bg-neutral-50 text-[10px] font-black text-muted-foreground uppercase tracking-wider">
                             <tr>
                                 <th className="px-4 py-2 text-left">{t('minute')}</th>
@@ -188,7 +189,7 @@ const IncidentEditor: React.FC<IncidentEditorProps> = ({ teamA, teamB, incidents
                                         <button
                                             type="button"
                                             onClick={() => handleRemove(incident.id)}
-                                            className="text-destructive hover:text-destructive/80 transition-colors"
+                                            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-destructive hover:bg-red-50 hover:text-destructive/80 transition-colors"
                                         >
                                             <Trash2 className="h-4 w-4" />
                                         </button>

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Menu as MenuIcon, LogOut, User as UserIcon } from "lucide-react";
-import { useAuth } from "@/sections/tournaments/auth-context";
+import { useAuth, UserRole } from "@/sections/tournaments/auth-context";
 import { Link } from "@/navigation";
 import { useTranslations } from "next-intl";
 import {
@@ -17,6 +17,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import Sidebar from "./Sidebar";
+import PwaInstallButton from "./PwaInstallButton";
 
 const DashboardHeader = () => {
   const { user, logout } = useAuth();
@@ -32,7 +33,8 @@ const DashboardHeader = () => {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden text-muted-foreground"
+              className="h-11 w-11 md:hidden text-muted-foreground"
+              aria-label={t("openMenu")}
             >
               <MenuIcon className="h-5 w-5" />
             </Button>
@@ -47,6 +49,7 @@ const DashboardHeader = () => {
       </div>
 
       <div className="flex items-center gap-2 md:gap-4 shrink-0">
+        {user?.role === UserRole.REFEREE && <PwaInstallButton />}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
