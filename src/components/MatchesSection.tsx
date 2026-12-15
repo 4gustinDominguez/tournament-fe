@@ -33,6 +33,7 @@ import { PlaceLink } from "./PlaceLink";
 import { getPlace } from "@/lib/places";
 import { useTranslations } from "next-intl";
 import { notify } from "@/lib/notify";
+import { Link } from "@/navigation";
 
 interface MatchesSectionProps {
   tournamentId: string;
@@ -66,6 +67,7 @@ const MatchesSection: React.FC<MatchesSectionProps> = ({
   const [openRoundFormId, setOpenRoundFormId] = useState<string | null>(null);
 
   const tournament = tournaments.find((t) => t.id === tournamentId);
+  const publicTournamentPath = tournament?.slug || tournamentId;
   const isOwner = tournament?.ownerId === user?.id;
   const isSuperAdmin = user?.role === UserRole.SUPER_ADMIN;
   const canManage = !readOnly && isAuthenticated && (isSuperAdmin || isOwner);
@@ -454,6 +456,16 @@ const MatchesSection: React.FC<MatchesSectionProps> = ({
                               </div>
                             ) : null;
                           })()}
+                        {readOnly && (
+                          <div className="w-full flex justify-end pt-2">
+                            <Link
+                              href={`/t/${publicTournamentPath}/matches/${match.id}`}
+                              className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-brand-700 transition-colors hover:bg-brand-100"
+                            >
+                              {t("viewMatchDetails")}
+                            </Link>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

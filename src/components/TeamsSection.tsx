@@ -200,9 +200,13 @@ const TeamsSection: React.FC<TeamsSectionProps> = ({ tournamentId, readOnly }) =
             );
 
             return readOnly ? (
-              <div key={team.id} className="h-full">
+              <Link
+                key={team.id}
+                href={`/t/${tournament?.slug || tournamentId}/teams/${team.id}`}
+                className="h-full"
+              >
                 {teamCard}
-              </div>
+              </Link>
             ) : (
               <Link
                 key={team.id}

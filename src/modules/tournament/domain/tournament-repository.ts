@@ -7,6 +7,8 @@ import { Place } from "../../places/domain/place";
 import { Referee } from "../../referees/domain/referee";
 import { TeamStats } from "./standings";
 import { DashboardStats } from "./dashboard-stats";
+import { PublicMatchDetails } from "./public-match-details";
+import { PublicTeamProfile } from "./public-team-profile";
 
 export interface TournamentRepository {
   save: (tournament: Tournament) => Promise<Tournament>;
@@ -18,6 +20,7 @@ export interface TournamentRepository {
   deleteTournament: (tournamentId: string) => Promise<void>;
   deleteTeam: (teamId: string) => Promise<void>;
   getTeamPublicInfo: (teamId: string) => Promise<{ team: Team; players: Array<{ id: string; name: string; nickname: string; dorsal?: number; registered: boolean }> } | null>;
+  getPublicTeamProfile: (tournamentId: string, teamId: string) => Promise<PublicTeamProfile | null>;
   claimPlayer: (playerId: string) => Promise<void>;
   deletePlayer: (playerId: string) => Promise<void>;
   deletePlace: (placeId: string) => Promise<void>;
@@ -64,6 +67,7 @@ export interface TournamentRepository {
   getMatchesByTournamentId: (tournamentId: string) => Promise<Match[]>;
   getMatchesByRefereeId: (refereeId: string) => Promise<Match[]>;
   getMatchById: (id: string) => Promise<Match | null>;
+  getPublicMatchDetails: (tournamentId: string, matchId: string) => Promise<PublicMatchDetails | null>;
   addMatchResult: (
     matchId: string,
     result: { scoreA: number; scoreB: number },

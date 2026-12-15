@@ -5,6 +5,8 @@ import { Team } from "../domain/team";
 import { Tournament } from "../domain/tournament";
 import { TeamStats } from "../domain/standings";
 import { DashboardStats } from "../domain/dashboard-stats";
+import { PublicMatchDetails } from "../domain/public-match-details";
+import { PublicTeamProfile } from "../domain/public-team-profile";
 import { Place } from "../../places/domain/place";
 import { Referee } from "../../referees/domain/referee";
 import { TournamentRepository } from "../domain/tournament-repository";
@@ -143,6 +145,41 @@ export function createApiTournamentRepository(): TournamentRepository {
         return response.json();
     }
 
+    async function getPublicTeamProfile(
+        tournamentId: string,
+        teamId: string,
+    ): Promise<PublicTeamProfile | null> {
+        const response = await fetch(
+            `${baseUrl}/tournaments/${tournamentId}/teams/${teamId}/public-profile`,
+        );
+        if (response.status === 404) {
+            return null;
+        }
+        if (!response.ok) {
+            throw await errorMessage(response, "Failed to get public team profile");
+        }
+
+        return response.json();
+    }
+
+    async function getPublicMatchDetails(
+        tournamentId: string,
+        matchId: string,
+    ): Promise<PublicMatchDetails | null> {
+        const response = await fetch(
+            `${baseUrl}/tournaments/${tournamentId}/matches/${matchId}/public-details`,
+        );
+        if (response.status === 404) {
+            return null;
+        }
+        if (!response.ok) {
+            throw await errorMessage(response, "Failed to get public match details");
+        }
+
+        const match = await response.json();
+        return { ...match, date: new Date(match.date) };
+    }
+
     async function claimPlayer(playerId: string): Promise<void> {
         const response = await fetch(`${baseUrl}/teams/claim`, {
             method: "POST",
@@ -211,7 +248,9 @@ export function createApiTournamentRepository(): TournamentRepository {
     }
 
     async function getAllTeamsByTournamentId(tournamentId: string): Promise<Team[]> {
-        const response = await fetch(`${baseUrl}/teams?tournamentId=${tournamentId}`);
+        const response = await fetch(`${baseUrl}/teams?tournamentId=${tournamentId}`, {
+            headers: getHeaders(),
+        });
 
         if (!response.ok) {
             throw new Error(`Failed to get teams for tournament ${tournamentId}`);
@@ -357,7 +396,9 @@ export function createApiTournamentRepository(): TournamentRepository {
     }
 
     async function getMatchesByTournamentId(tournamentId: string): Promise<Match[]> {
-        const response = await fetch(`${baseUrl}/tournaments/${tournamentId}/matches`);
+        const response = await fetch(`${baseUrl}/tournaments/${tournamentId}/matches`, {
+            headers: getHeaders(),
+        });
         if (!response.ok) {
             throw new Error("Failed to fetch matches");
         }
@@ -628,6 +669,8 @@ export function createApiTournamentRepository(): TournamentRepository {
         deleteTournament,
         deleteTeam,
         getTeamPublicInfo,
+        getPublicTeamProfile,
+        getPublicMatchDetails,
         claimPlayer,
         deletePlayer,
         deletePlace,

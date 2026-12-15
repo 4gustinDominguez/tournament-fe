@@ -14,6 +14,8 @@ import { Place } from "@/modules/places/domain/place";
 import { Referee } from "@/modules/referees/domain/referee";
 import { TeamStats } from "@/modules/tournament/domain/standings";
 import { DashboardStats } from "@/modules/tournament/domain/dashboard-stats";
+import { PublicMatchDetails } from "@/modules/tournament/domain/public-match-details";
+import { PublicTeamProfile } from "@/modules/tournament/domain/public-team-profile";
 import { TournamentRepository } from "@/modules/tournament/domain/tournament-repository";
 
 export interface ContextState {
@@ -90,6 +92,14 @@ export interface ContextState {
     tournamentId: string;
   }) => Promise<void>;
   getTeamPublicInfo: (teamId: string) => Promise<{ team: any; players: Array<{ id: string; name: string; nickname: string; dorsal?: number; registered: boolean }> } | null>;
+  getPublicTeamProfile: (
+    tournamentId: string,
+    teamId: string,
+  ) => Promise<PublicTeamProfile | null>;
+  getPublicMatchDetails: (
+    tournamentId: string,
+    matchId: string,
+  ) => Promise<PublicMatchDetails | null>;
   claimPlayer: (playerId: string) => Promise<void>;
   deletePlayer: ({
     playerId,
@@ -470,6 +480,10 @@ export const TournamentContextProvider = ({
           await getTeams(tournamentId);
         },
         getTeamPublicInfo: async (teamId: string) => repository.getTeamPublicInfo(teamId),
+        getPublicTeamProfile: (tournamentId: string, teamId: string) =>
+          repository.getPublicTeamProfile(tournamentId, teamId),
+        getPublicMatchDetails: (tournamentId: string, matchId: string) =>
+          repository.getPublicMatchDetails(tournamentId, matchId),
         claimPlayer: async (playerId: string) => repository.claimPlayer(playerId),
         deletePlayer: async ({
           playerId,
