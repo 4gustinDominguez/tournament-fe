@@ -5,6 +5,7 @@ export interface Tournament {
     location: string;
     startDate: Date | string;
     endDate: Date | string;
+    teamIds?: string[];
     teams?: string[];
     ownerId?: string;
     status?: string;

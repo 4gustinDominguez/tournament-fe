@@ -55,7 +55,7 @@ export default function TournamentsPage() {
   const hasTournaments = tournaments.length > 0;
 
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex flex-col w-full selection:bg-brand-900 selection:text-white">
       {/* Hero Section */}
       <section className="pt-20 pb-24 md:pt-28 md:pb-32 bg-night-900 relative overflow-hidden">
         <div className="absolute top-[-30%] right-[-10%] w-[45%] h-[60%] bg-brand-600/25 rounded-full blur-[120px]"></div>
@@ -125,7 +125,9 @@ export default function TournamentsPage() {
                       <div className="flex items-center gap-2 min-w-0">
                         <Users className="h-4 w-4 text-neutral-400 flex-shrink-0" />
                         <span className="text-muted-foreground truncate">
-                          {t("teamsCount", { count: tournament.teams?.length ?? 0 })}
+                          {t("teamsCount", {
+                            count: tournament.teamIds?.length ?? tournament.teams?.length ?? 0,
+                          })}
                         </span>
                       </div>
                       <div className="flex items-center gap-2 min-w-0">
@@ -138,7 +140,7 @@ export default function TournamentsPage() {
 
                     <div className="pt-4 border-t border-border">
                       <Link href={`/t/${tournament.slug || tournament.id}`}>
-                        <Button className="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-card transform hover:scale-[1.02] transition-all">
+                        <Button className="w-full bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-bold shadow-card transform hover:scale-[1.02] transition-all focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2">
                           <Eye className="mr-2 h-4 w-4" />
                           {t("viewDetails")}
                         </Button>
@@ -168,7 +170,7 @@ export default function TournamentsPage() {
           <h2 className="font-display text-4xl md:text-5xl font-black text-white mb-4 tracking-tight">
             {t("ctaTitle")}
           </h2>
-          <p className="text-xl text-emerald-200 mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-brand-50 mb-8 max-w-2xl mx-auto">
             {t("ctaText")}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -176,7 +178,7 @@ export default function TournamentsPage() {
               <Button
                 size="lg"
                 variant="secondary"
-                className="bg-white text-brand-700 hover:bg-neutral-100 font-bold px-8 py-3 rounded-lg shadow-card"
+                className="bg-white text-brand-700 hover:bg-neutral-100 hover:text-brand-800 active:bg-neutral-200 active:text-brand-800 font-bold px-8 py-3 rounded-lg shadow-card focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-800"
               >
                 {t("createTournament")}
               </Button>
@@ -185,7 +187,7 @@ export default function TournamentsPage() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-white/30 text-white hover:bg-white/10 hover:text-white font-bold px-8 py-3 rounded-lg"
+                className="border-white/60 bg-transparent text-white shadow-none hover:border-white/80 hover:bg-brand-900/40 hover:text-white active:bg-brand-900/60 active:text-white font-bold px-8 py-3 rounded-lg focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-800"
               >
                 {t("contactSupport")}
               </Button>

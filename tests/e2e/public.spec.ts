@@ -44,7 +44,7 @@ test.describe("public landing page", () => {
     expect(issues.httpErrors.filter(e => !e.includes('favicon')), issues.httpErrors.join("\n")).toEqual([]);
   });
 
-  test("landing page shows tournament data when accessed via admin", async ({ page }) => {
+  test("admin-created tournament exposes safe public team and match details", async ({ page, browser }) => {
     const issues = monitorPage(page);
     const uniqueEmail = `e2e+public-${Date.now()}@test.com`;
     const password = "12345678";
@@ -85,7 +85,10 @@ test.describe("public landing page", () => {
     const currentUrl = page.url();
     const tournamentId = currentUrl.split("/t/")[1];
 
-    const newPage = await page.context().newPage();
+    const newPage = await browser.newPage({
+      baseURL: "http://localhost:3003",
+      locale: "es-ES",
+    });
     const newIssues = monitorPage(newPage);
 
     await newPage.goto(`/t/${tournamentId}`);
@@ -102,11 +105,37 @@ test.describe("public landing page", () => {
 
     const dashboardLink = newPage.locator('a[href*="/manage/my-tournaments"]');
     const hasDashboardLink = await dashboardLink.count() > 0;
-    expect(hasDashboardLink).toBe(true);
+    expect(hasDashboardLink).toBe(false);
 
     const adminActionButtons = newPage.locator('button[aria-label="delete"], button[aria-label="edit"]');
     const hasAdminActions = await adminActionButtons.count() > 0;
     expect(hasAdminActions).toBe(false);
+
+    const publicTeamLink = newPage.locator('a[href*="/teams/"]').first();
+    await expect(publicTeamLink).toBeVisible();
+    await publicTeamLink.click();
+    await expect(
+      newPage.getByRole("heading", { name: /jugadores|players/i }),
+    ).toBeVisible();
+    await expect(newPage.locator("ul li").first()).toBeVisible();
+    const publicRosterText = await newPage.locator("body").innerText();
+    expect(publicRosterText).not.toContain("@");
+    expect(publicRosterText).not.toContain("userId");
+    expect(publicRosterText).not.toContain("statistics");
+
+    await newPage.goto(`/t/${tournamentId}`);
+    const matchDetailsLink = newPage
+      .getByRole("link", { name: /ver detalles|match details/i })
+      .first();
+    await expect(matchDetailsLink).toBeVisible();
+    await matchDetailsLink.click();
+    await expect(
+      newPage.getByRole("heading", { name: /eventos registrados|recorded events/i }),
+    ).toBeVisible();
+
+    await newPage.goto("/tournaments");
+    await expect(newPage.getByText(tournamentName).first()).toBeVisible();
+    await expect(newPage.getByText("8 equipos", { exact: true }).first()).toBeVisible();
 
     expect(newIssues.pageErrors, newIssues.pageErrors.join("\n")).toEqual([]);
     expect(newIssues.httpErrors.filter(e => !e.includes('favicon')), newIssues.httpErrors.join("\n")).toEqual([]);
