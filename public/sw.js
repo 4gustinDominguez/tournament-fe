@@ -125,6 +125,9 @@ self.addEventListener("push", (event) => {
       icon: "/icons/icon-192.png",
       badge: "/icons/icon-192.png",
       tag: data.tag,
+      // Re-alert when a notification replaces an existing one with the same tag
+      renotify: true,
+      vibrate: [200, 100, 200],
       data: { url: data.url || "/manage/referee" },
     }),
   );
