@@ -16,6 +16,7 @@ import { uploadImage } from "@/services/imageService";
 import { notify } from "@/lib/notify";
 import { PlaceLink } from "@/components/PlaceLink";
 import { getPlace } from "@/lib/places";
+import { PushNotificationsCard } from "@/components/PushNotificationsCard";
 
 export default function RefereePage() {
   const t = useTranslations("Referee");
@@ -187,6 +188,8 @@ export default function RefereePage() {
           </div>
         </div>
       )}
+
+      <PushNotificationsCard />
 
       <h2 className="display-title text-2xl text-foreground">
         {t("myMatches")}

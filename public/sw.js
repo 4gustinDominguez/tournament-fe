@@ -115,3 +115,40 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(networkFirstAsset(request));
   }
 });
+
+self.addEventListener("push", (event) => {
+  const data = event.data ? event.data.json() : {};
+
+  event.waitUntil(
+    self.registration.showNotification(data.title || "GTM", {
+      body: data.body,
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      tag: data.tag,
+      data: { url: data.url || "/manage/referee" },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = event.notification.data?.url || "/manage/referee";
+
+  event.waitUntil(
+    (async () => {
+      const windowClients = await self.clients.matchAll({
+        type: "window",
+        includeUncontrolled: true,
+      });
+      const openClient = windowClients.find((client) => "focus" in client);
+
+      if (openClient) {
+        await openClient.focus();
+        await openClient.navigate(targetUrl);
+        return;
+      }
+
+      await self.clients.openWindow(targetUrl);
+    })(),
+  );
+});

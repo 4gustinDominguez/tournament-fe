@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { API_BASE_URL } from "@/config/api";
+import { disablePushNotifications } from "@/lib/push-notifications";
 
 export enum UserRole {
     SUPER_ADMIN = "SUPER_ADMIN",
@@ -78,6 +79,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }, []);
 
     const logout = useCallback(() => {
+        disablePushNotifications().catch(() => undefined);
         setToken(null);
         setUser(null);
         localStorage.removeItem("auth_token");

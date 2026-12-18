@@ -998,5 +998,16 @@
     "offlineDescription": "No podemos conectar con el servidor. Tus cambios no se guardarán hasta que vuelvas a tener conexión.",
     "retry": "Reintentar",
     "offlineHint": "Cuando recuperes la conexión, vuelve a abrir el panel del árbitro para continuar con el partido."
+  },
+  "Push": {
+    "title": "Notificaciones de partidos",
+    "description": "Recibe un aviso cuando se te asigne un partido y el día del partido a las 10:00, aunque la app esté cerrada.",
+    "enable": "Activar notificaciones",
+    "disable": "Desactivar en este dispositivo",
+    "enabled": "Notificaciones activadas en este dispositivo.",
+    "denied": "Has bloqueado las notificaciones. Actívalas desde los ajustes del navegador.",
+    "unsupported": "Este navegador no admite notificaciones. En iPhone o iPad, instala la app en la pantalla de inicio.",
+    "unavailable": "Las notificaciones no están configuradas en este servidor.",
+    "error": "No se pudieron actualizar las notificaciones. Inténtalo de nuevo."
   }
 }

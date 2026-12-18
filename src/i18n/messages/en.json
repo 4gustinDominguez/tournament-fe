@@ -998,5 +998,16 @@
     "offlineDescription": "We cannot reach the server. Your changes will not be saved until you are connected again.",
     "retry": "Try again",
     "offlineHint": "Once you are back online, reopen the referee panel to continue with the match."
+  },
+  "Push": {
+    "title": "Match notifications",
+    "description": "Get an alert when a match is assigned to you and on match day at 10:00, even when the app is closed.",
+    "enable": "Enable notifications",
+    "disable": "Disable on this device",
+    "enabled": "Notifications are enabled on this device.",
+    "denied": "Notifications are blocked. Enable them in your browser settings.",
+    "unsupported": "This browser does not support notifications. On iPhone or iPad, add the app to your home screen.",
+    "unavailable": "Notifications are not configured on this server.",
+    "error": "Notifications could not be updated. Please try again."
   }
 }
